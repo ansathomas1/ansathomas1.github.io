@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ansa Thomas — WordPress Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0f1117;
+    --surface:   #181c27;
+    --border:    #252a38;
+    --accent:    #7c6af7;
+    --accent2:   #4fc3f7;
+    --text:      #e2e8f0;
+    --muted:     #8892a4;
+    --tag-bg:    #1e2438;
+    --radius:    10px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(15,17,23,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Fira Code', monospace;
+    font-size: 1rem; color: var(--accent);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.875rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 2rem; max-width: 860px; margin: 0 auto; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-top: 80px;
+  }
+  .hero-eyebrow {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem; color: var(--accent);
+    margin-bottom: 1.25rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: inline-block;
+    width: 32px; height: 1px; background: var(--accent);
+  }
+  h1 {
+    font-size: clamp(2.2rem, 6vw, 3.8rem);
+    font-weight: 600; line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+  .hero-sub {
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    color: var(--muted); font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+  .hero-desc {
+    color: var(--muted); max-width: 520px;
+    font-size: 1rem; margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    padding: 0.7rem 1.6rem; border-radius: var(--radius);
+    font-size: 0.9rem; font-weight: 500;
+    text-decoration: none; transition: all 0.2s; cursor: pointer;
+    border: none; display: inline-block;
+  }
+  .btn-primary {
+    background: var(--accent); color: #fff;
+  }
+  .btn-primary:hover { background: #6a59e0; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── SECTION HEADINGS ── */
+  .section-label {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8rem; color: var(--accent);
+    margin-bottom: 0.5rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .section-label::before {
+    content: ''; display: inline-block;
+    width: 24px; height: 1px; background: var(--accent);
+  }
+  h2 {
+    font-size: 1.8rem; font-weight: 600;
+    margin-bottom: 3rem; color: var(--text);
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .skill-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .skill-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.25rem; }
+  .skill-desc { font-size: 0.8rem; color: var(--muted); }
+
+  /* ── PROJECTS ── */
+  .projects-list { display: flex; flex-direction: column; gap: 1.25rem; }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    transition: border-color 0.2s;
+    position: relative;
+  }
+  .project-card:hover { border-color: var(--accent); }
+  .project-header {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .project-name { font-size: 1.05rem; font-weight: 600; }
+  .project-links { display: flex; gap: 0.5rem; flex-shrink: 0; }
+  .project-link {
+    font-size: 0.75rem; color: var(--muted);
+    text-decoration: none; border: 1px solid var(--border);
+    padding: 0.2rem 0.6rem; border-radius: 4px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .project-link:hover { color: var(--accent); border-color: var(--accent); }
+  .project-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.72rem; color: var(--accent2);
+    background: var(--tag-bg); padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+  }
+
+  /* ── EXPERIENCE ── */
+  .timeline { display: flex; flex-direction: column; gap: 2rem; }
+  .timeline-item {
+    display: grid; grid-template-columns: 120px 1fr;
+    gap: 1.5rem; align-items: start;
+  }
+  .timeline-year {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8rem; color: var(--accent);
+    padding-top: 0.2rem; text-align: right;
+  }
+  .timeline-content {
+    border-left: 1px solid var(--border);
+    padding-left: 1.5rem; position: relative;
+  }
+  .timeline-content::before {
+    content: ''; position: absolute;
+    left: -4px; top: 8px;
+    width: 7px; height: 7px;
+    background: var(--accent); border-radius: 50%;
+  }
+  .timeline-role { font-weight: 600; font-size: 1rem; margin-bottom: 0.2rem; }
+  .timeline-company { color: var(--accent); font-size: 0.875rem; margin-bottom: 0.5rem; }
+  .timeline-desc { color: var(--muted); font-size: 0.875rem; }
+
+  /* ── CONTACT ── */
+  #contact { text-align: center; }
+  #contact h2 { margin-bottom: 1rem; }
+  .contact-desc { color: var(--muted); max-width: 440px; margin: 0 auto 2.5rem; }
+  .contact-links {
+    display: flex; justify-content: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.5rem;
+    color: var(--muted); text-decoration: none;
+    font-size: 0.875rem; transition: color 0.2s;
+    border: 1px solid var(--border);
+    padding: 0.6rem 1.2rem; border-radius: var(--radius);
+  }
+  .contact-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.8rem;
+    font-family: 'Fira Code', monospace;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none; border-top: 1px solid var(--border);
+    max-width: 860px; margin: 0 auto;
+  }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .timeline-item { grid-template-columns: 1fr; }
+    .timeline-year { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">ansa.dev</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-eyebrow">Hello, world</p>
+  <h1>Ansa Thomas</h1>
+  <p class="hero-sub">WordPress &amp; WooCommerce Developer</p>
+  <p class="hero-desc">
+    I build custom WordPress plugins, WooCommerce extensions, and
+    payment integrations — turning complex business requirements into
+    clean, maintainable PHP and JavaScript.
+  </p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn btn-primary">View My Work</a>
+    <a href="#contact" class="btn btn-outline">Get In Touch</a>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">what I work with</p>
+  <h2>Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🔌</div>
+      <div class="skill-name">WordPress</div>
+      <div class="skill-desc">Custom plugins, hooks, REST API, theme development</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🛒</div>
+      <div class="skill-name">WooCommerce</div>
+      <div class="skill-desc">Checkout customization, product options, order management</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🐘</div>
+      <div class="skill-name">PHP</div>
+      <div class="skill-desc">OOP, custom classes, AJAX handlers, secure coding</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚡</div>
+      <div class="skill-name">JavaScript</div>
+      <div class="skill-desc">jQuery, DOM manipulation, admin UI, form validation</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">💳</div>
+      <div class="skill-name">Payment Gateways</div>
+      <div class="skill-desc">Stripe integration, checkout sessions, billing details</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🗄️</div>
+      <div class="skill-name">MySQL</div>
+      <div class="skill-desc">Custom queries, wpdb, database optimization</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">HTML &amp; CSS</div>
+      <div class="skill-desc">Responsive layouts, admin UI, frontend styling</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔧</div>
+      <div class="skill-name">Git</div>
+      <div class="skill-desc">Version control, pull requests, team collaboration</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">things I have built</p>
+  <h2>Projects</h2>
+  <div class="projects-list">
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-name">WooCommerce Extra Product Options</div>
+        <div class="project-links">
+          <a href="#" class="project-link">Plugin</a>
+        </div>
+      </div>
+      <p class="project-desc">
+        A comprehensive WordPress plugin that adds custom fields to WooCommerce
+        product pages — text inputs, dropdowns, checkboxes, date pickers, file
+        uploads and more. Includes an admin field builder, conditional display
+        rules, and full cart and order integration.
+      </p>
+      <div class="tags">
+        <span class="tag">PHP</span>
+        <span class="tag">WordPress</span>
+        <span class="tag">WooCommerce</span>
+        <span class="tag">jQuery</span>
+        <span class="tag">MySQL</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-name">Stripe Checkout Session Integration</div>
+      </div>
+      <p class="project-desc">
+        Resolved a complex compatibility issue between a WooCommerce field editor
+        plugin and the Stripe payment gateway. Stripe's bundled JS reads
+        #billing_phone into billing_details.phone — when the field is hidden the
+        confirmation call rejects with a null phone error. Built a compatibility
+        shim that intercepts the Stripe AJAX handler without modifying vendor files.
+      </p>
+      <div class="tags">
+        <span class="tag">PHP</span>
+        <span class="tag">Stripe API</span>
+        <span class="tag">WooCommerce</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">AJAX</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-name">WooCommerce Checkout Field Editor</div>
+      </div>
+      <p class="project-desc">
+        Plugin to add, edit, remove and reorder WooCommerce checkout fields with
+        a drag and drop admin interface. Supports field validation, conditional
+        logic, and custom CSS classes without touching template files.
+      </p>
+      <div class="tags">
+        <span class="tag">PHP</span>
+        <span class="tag">WordPress</span>
+        <span class="tag">WooCommerce</span>
+        <span class="tag">jQuery UI</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">where I have worked</p>
+  <h2>Experience</h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-year">Jan 2020 — Present</div>
+      <div class="timeline-content">
+        <div class="timeline-role">Software Developer</div>
+        <div class="timeline-company">Zennode Technologies — Cyberpark Calicut, Kerala</div>
+        <div class="timeline-desc">
+          Developing and maintaining commercial WordPress and WooCommerce plugins.
+          Building custom admin interfaces, payment gateway integrations,
+          and complex field management systems used by thousands of customers worldwide.
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">Oct 2018 — Jan 2020</div>
+      <div class="timeline-content">
+        <div class="timeline-role">Software Developer</div>
+        <div class="timeline-company">Spectrographix — Kannur, Kerala</div>
+        <div class="timeline-desc">
+          Built websites using WordPress and eCommerce stores using WooCommerce.
+          Developed custom themes and plugins, designed new features for existing
+          websites, and wrote frontend code using HTML and CSS.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">get in touch</p>
+  <h2>Contact</h2>
+  <p class="contact-desc">
+    Available for remote WordPress and WooCommerce development work.
+    Feel free to reach out for freelance projects or full-time opportunities.
+  </p>
+  <div class="contact-links">
+    <a href="mailto:ansathomas2@gmail.com" class="contact-link">
+      ✉️ ansathomas2@gmail.com
+    </a>
+    <a href="https://github.com/ansathomas1" target="_blank" class="contact-link">
+      🐙 github.com/ansathomas1
+    </a>
+    <a href="https://www.linkedin.com/in/ansa-thomas-b00342a2/" target="_blank" class="contact-link">
+      💼 LinkedIn
+    </a>
+    <a href="#" class="contact-link">
+      📍 Kannur, Kerala, India
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>Built by Ansa Thomas &nbsp;·&nbsp; ansathomas1.github.io</p>
+</footer>
+
+</body>
+</html>
