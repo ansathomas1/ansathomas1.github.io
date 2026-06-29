@@ -196,6 +196,71 @@
   .timeline-company { color: var(--accent); font-size: 0.875rem; margin-bottom: 0.5rem; }
   .timeline-desc { color: var(--muted); font-size: 0.875rem; }
 
+  /* ── ABOUT + HIGHLIGHTS ── */
+  .about-desc {
+    color: var(--muted); font-size: 1rem;
+    max-width: 640px; margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  .highlights-label {
+    font-size: 1rem; font-weight: 600;
+    color: var(--text); margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 0.75rem;
+  }
+  .highlight-card {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.9rem 1.25rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .highlight-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .highlight-check {
+    color: #4ade80; font-weight: 700;
+    font-size: 1rem; flex-shrink: 0;
+    background: rgba(74,222,128,0.1);
+    width: 26px; height: 26px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; font-size: 0.8rem;
+  }
+  .highlight-text {
+    font-size: 0.875rem; color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* ── PROBLEMS SOLVED ── */
+  .problems-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1rem;
+  }
+  .problem-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .problem-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .problem-check {
+    font-size: 1.1rem; color: #4ade80;
+    font-weight: 700; flex-shrink: 0;
+    background: rgba(74,222,128,0.1);
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+  }
+  .problem-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.3rem; }
+  .problem-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
   /* ── CONTACT ── */
   #contact { text-align: center; }
   #contact h2 { margin-bottom: 1rem; }
@@ -240,8 +305,10 @@
 <nav>
   <a class="nav-logo" href="#hero">ansa.dev</a>
   <ul class="nav-links">
+    <li><a href="#about">Highlights</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#projects">Projects</a></li>
+    <li><a href="#problems">Problems Solved</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -260,6 +327,40 @@
   <div class="hero-btns">
     <a href="#projects" class="btn btn-primary">View My Work</a>
     <a href="#contact" class="btn btn-outline">Get In Touch</a>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- HIGHLIGHTS -->
+<section id="about">
+  <p class="section-label">professional highlights</p>
+  <h2>Professional Highlights</h2>
+  <div class="highlights-grid">
+    <div class="highlight-card">
+      <div class="highlight-check">✓</div>
+      <div class="highlight-text">6+ Years of WordPress &amp; WooCommerce Development</div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-check">✓</div>
+      <div class="highlight-text">100+ WooCommerce issues and compatibility fixes resolved</div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-check">✓</div>
+      <div class="highlight-text">20+ plugin features and enhancements implemented</div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-check">✓</div>
+      <div class="highlight-text">Experience with subscription, payment, and checkout systems</div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-check">✓</div>
+      <div class="highlight-text">PHP 8 and WooCommerce compatibility improvements</div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-check">✓</div>
+      <div class="highlight-text">Worked on commercial plugins used by thousands of stores</div>
+    </div>
   </div>
 </section>
 
@@ -380,6 +481,24 @@
       </div>
     </div>
 
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-name">Dynamic Admin Form Builder</div>
+      </div>
+      <p class="project-desc">
+        JavaScript-driven admin UI for building complex form configurations.
+        Features a multi-step wizard, drag and drop field ordering, conditional
+        display rule builder, and real-time field type switching with dynamic
+        option filtering.
+      </p>
+      <div class="tags">
+        <span class="tag">JavaScript</span>
+        <span class="tag">jQuery</span>
+        <span class="tag">PHP</span>
+        <span class="tag">WordPress Admin</span>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -395,7 +514,7 @@
       <div class="timeline-year">Jan 2020 — Present</div>
       <div class="timeline-content">
         <div class="timeline-role">Software Developer</div>
-        <div class="timeline-company">Zennode Technologies — Cyberpark Calicut, Kerala</div>
+        <div class="timeline-company">Zennode Technologies — Kannur, Kerala</div>
         <div class="timeline-desc">
           Developing and maintaining commercial WordPress and WooCommerce plugins.
           Building custom admin interfaces, payment gateway integrations,
@@ -417,6 +536,65 @@
       </div>
     </div>
 
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROBLEMS SOLVED -->
+<section id="problems">
+  <p class="section-label">real world impact</p>
+  <h2>Problems I've Solved</h2>
+  <div class="problems-grid">
+    <div class="problem-card">
+      <div class="problem-check">✓</div>
+      <div class="problem-content">
+        <div class="problem-title">Stripe Checkout Failures</div>
+        <div class="problem-desc">Resolved billing_phone null errors caused by hidden fields breaking Stripe checkout session confirmation</div>
+      </div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-check">✓</div>
+      <div class="problem-content">
+        <div class="problem-title">Subscription Payment Issues</div>
+        <div class="problem-desc">Debugged and fixed recurring payment failures in WooCommerce Subscriptions with gateway compatibility</div>
+      </div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-check">✓</div>
+      <div class="problem-content">
+        <div class="problem-title">WooCommerce Plugin Conflicts</div>
+        <div class="problem-desc">Identified and resolved conflicts between multiple WooCommerce plugins without modifying vendor files</div>
+      </div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-check">✓</div>
+      <div class="problem-content">
+        <div class="problem-title">Checkout Field Validation</div>
+        <div class="problem-desc">Built dynamic field validation system with type-aware rules for email, number and custom field types</div>
+      </div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-check">✓</div>
+      <div class="problem-content">
+        <div class="problem-title">PHP Deprecations and Upgrades</div>
+        <div class="problem-desc">Migrated legacy plugin codebases to PHP 8.x — fixing deprecated functions, notices and compatibility issues</div>
+      </div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-check">✓</div>
+      <div class="problem-content">
+        <div class="problem-title">Third-Party Plugin Compatibility</div>
+        <div class="problem-desc">Built compatibility shims for Stripe, OceanWP, Flatsome, YITH and other popular plugins</div>
+      </div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-check">✓</div>
+      <div class="problem-content">
+        <div class="problem-title">Complex Order Workflows</div>
+        <div class="problem-desc">Developed custom order processing logic handling conditional fields, dynamic pricing and multi-step flows</div>
+      </div>
+    </div>
   </div>
 </section>
 
